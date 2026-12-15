@@ -12,7 +12,7 @@ public interface Animal {
 	public abstract void walk();
 	
 	//to provide default behavaiour to avoid backward-comoatability we need default methods in interface
-	//default methods in interface
+	//default methods in interface............
 	default void sleep() {
 		System.out.println("Animal can sleep most of time night");
 	}
