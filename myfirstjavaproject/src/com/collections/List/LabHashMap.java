@@ -29,6 +29,8 @@ public abstract class LabHashMap {
 		
 		System.out.println(map);
 		
+		sc.close();
+		
 
 	}
 
