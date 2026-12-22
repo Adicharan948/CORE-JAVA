@@ -1,6 +1,7 @@
 package com.collections.List;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
@@ -25,18 +26,25 @@ public class HashMapLab1 {
 //		System.out.println(map);
 		
 		Set<Entry<Integer,String>>entries=map.entrySet();
-		for(Entry<Integer,String> entr:entries) {
-			System.out.println(entr.getKey()+ " ->"+ entr.getValue());
+		Set<String> uniqueValues = new HashSet<>();
+		System.out.println("Duplicate Values are :");
+		for (Entry<Integer, String> ente : entries) {
+			String value = ente.getValue();
+
+			if (!uniqueValues.add(value)) {
+				System.out.println(value);
+			}
 		}
 		
-		System.out.println(map.containsValue(entries));
+	
+		}
+		
+		
 		
 		
 		
 
 	}
-
-}
 
 
 
