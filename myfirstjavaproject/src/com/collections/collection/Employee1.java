@@ -33,12 +33,15 @@ public class Employee1 implements Comparable <Employee1> {
 
 	@Override
 	public int compareTo(Employee1 o) {
-		if(this.sal >o.sal) {
+		if(this.sal < o.sal) {
 			return 1;
-		}else if(this.sal < o.sal) {
+		}else if(this.sal > o.sal) {
 			return -1;
-		}
+		}else
 		return 0;
 	}
+
+
+	
 
 }
