@@ -1,58 +1,63 @@
 package com.jdbc.Da;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 
+import com.jdbc.model.Student;
+import com.jdbc.utility.DBconnection;
+
 public class PrepareStatement {
 
-	public void insert() {
+    Connection con = null;
 
-		try {
-			Class.forName("com.mysql.cj.jdbc.Driver");
+    public void insert(Student s) {
 
-			Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/batch79", "root", "Root");
+        try {
+            con = DBconnection.getConnection();
 
-			PreparedStatement pt = con.prepareStatement("insert into employee values(?,?,?)");
-			pt.setInt(1, 103);
-			pt.setString(2, "pai");
-			pt.setInt(3, 100000);
+            PreparedStatement pt = con.prepareStatement(
+                "insert into employee values(?,?,?)"
+            );
 
-			int n = pt.executeUpdate();
+            pt.setInt(1, s.getId());
+            pt.setString(2, s.getName());
+            pt.setInt(3, s.getMarks());
 
-			if (n > 0) {
-				System.out.println(n + "row affected");
-			} else {
-				System.out.println("something went wrong");
-			}
-			con.close();
+            int n = pt.executeUpdate();
 
-		} catch (Exception e) {
-			System.out.println(e);
-		}
+            if (n > 0) {
+                System.out.println(n + " row affected");
+            } else {
+                System.out.println("Something went wrong");
+            }
 
-	}
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
 
-	public void SelectData() {
-		try {
-			Class.forName("com.mysql.cj.jdbc.Driver");
+    public void SelectData() {
 
-			Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/batch79", "root", "Root");
+        try {
+            con = DBconnection.getConnection();
 
-			PreparedStatement pt = con.prepareStatement("Select * from Employee");
+            PreparedStatement pt = con.prepareStatement(
+                "SELECT * FROM employee"
+            );
 
-			ResultSet rs = pt.executeQuery();
-			while (rs.next()) {
-				System.out.println(rs.getInt(1) + ":" + rs.getString(2) + ":" + rs.getInt(3));
-			}
-			
-			con.close();
-		} catch (Exception ae) {
-			System.out.println(ae);
-		}
+            ResultSet rs = pt.executeQuery();
 
-	}
+            while (rs.next()) {
+                System.out.println(
+                    rs.getInt(1) + ":" +
+                    rs.getString(2) + ":" +
+                    rs.getInt(3)
+                );
+            }
 
-
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
 }

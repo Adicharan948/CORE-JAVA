@@ -1,8 +1,6 @@
 package com.collections.collection;
 
-//
-//comparable
-public class Employee1 implements Comparable <Employee1> {
+public class Employee1 implements Comparable <Employee1>  {
 	
 	
 	private int id;
@@ -24,22 +22,24 @@ public class Employee1 implements Comparable <Employee1> {
 	}
 
 
-	public static void main(String[] args) {
-		
-		
-
-	}
-
-
 	@Override
 	public int compareTo(Employee1 o) {
 		if(this.sal < o.sal) {
-			return 1;
-		}else if(this.sal > o.sal) {
 			return -1;
-		}else
+		}else if(this.sal > o.sal) {
+			return 1;
+		}else {
+		
 		return 0;
 	}
+
+
+	}
+	
+	// For String
+	///return this.name.compareTo(o.name);
+
+	
 
 
 	
