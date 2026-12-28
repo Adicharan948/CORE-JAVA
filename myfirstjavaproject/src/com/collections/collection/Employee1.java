@@ -32,16 +32,13 @@ public class Employee1 implements Comparable <Employee1>  {
 		
 		return 0;
 	}
-
-
+	
+	
+	
 	}
 	
+}
 	// For String
 	///return this.name.compareTo(o.name);
 
-	
 
-
-	
-
-}
