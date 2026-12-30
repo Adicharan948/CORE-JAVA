@@ -4,7 +4,6 @@ public class Test6 extends Thread {
 
 	public static void main(String[] args) {
 		
-	
 		System.out.println("main");
 		Thread.currentThread().setName("sai");
 		Thread.currentThread().setPriority(MAX_PRIORITY);;
@@ -16,7 +15,6 @@ public class Test6 extends Thread {
 	
 	}
 
-	
 	@Override
 	public void run() {
 		Thread.currentThread().setName("ram");
