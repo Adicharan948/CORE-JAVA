@@ -11,15 +11,17 @@ public class Mainclass {
 		
 		Student s=new Student();
 		
-		s.setId(6);
-		s.setName("bani");
-		s.setMarks(100);
 		
 
 		
+		
 		PrepareStatement ps=new PrepareStatement();
-		ps.insert(s);
-		ps.SelectData();
+//		ps.insert(s);
+	    ps.SelectData();
+//		ps.callprocudure();
+//		ps.callfunction();
+       // ps.updateById(101, s)
+        //ps.DeleteById(1);
 	}
 
 }
